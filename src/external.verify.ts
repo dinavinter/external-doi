@@ -2,26 +2,14 @@ import type {Communications} from "@gigya/types";
 import {type IAfterSubmitEvent, useGigya} from "@gigya/wc";
 import {jsonApi,promisify} from "@/api";
 import {showConfirmation} from "@/client.confirm";
-const env = import.meta.env;
 
 async function tokenApi(uid: string) {
-    return fetch(`https://accounts.${env.GIGYA_DOMAIN}/accounts.token`, {
-        body: new URLSearchParams({
-            uid: uid,
-            method: "otp",
-            channel: "email",
-            resource: "urn:gigya:confirm_communication",
-            apiKey: env.GIGYA_API_KEY,
-            userKey: env.GIGYA_APP_KEY,
-            secret: env.GIGYA_APP_SECRET,
-            response_type: "token",
-            httpStatusCodes: "true",
-        }),
+    return fetch(`${import.meta.env.BASE_URL}api/accounts-token`, {
         method: "POST",
         headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Type": "application/json",
         },
-        mode: "cors",
+        body: JSON.stringify({ uid }),
     });
 }
 

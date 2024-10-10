@@ -1,14 +1,13 @@
 import type {Communications} from "@gigya/types";
 import {jsonApi, promisify} from "@/api";
 import {useGigya} from "@gigya/wc";
-const env = import.meta.env;
 
 async function confirmApi(
     access_token: string,
     pendingEmailVerification: string[]
 ) {
     return await fetch(
-        `https://accounts.${env.GIGYA_DOMAIN}/accounts.communication.confirm`,
+        `https://accounts.${import.meta.env.VITE_GIGYA_DOMAIN}/accounts.communication.confirm`,
         {
             method: "POST",
             headers: {
@@ -16,7 +15,7 @@ async function confirmApi(
                 Authorization: `Bearer ${access_token}`,
             },
             body: new URLSearchParams({
-                apiKey: env.GIGYA_API_KEY,
+                apiKey: import.meta.env.VITE_GIGYA_API_KEY,
                 topics: pendingEmailVerification.join(","),
             }),
             mode: "cors",

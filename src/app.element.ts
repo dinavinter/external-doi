@@ -9,13 +9,21 @@ export class AppElement extends HTMLElement {
         super();
         console.log(
             "screen:ctor",
-            import.meta.env.GIGYA_DOMAIN,
-            import.meta.env.GIGYA_API_KEY,
+            import.meta.env.VITE_GIGYA_DOMAIN,
+            import.meta.env.VITE_GIGYA_API_KEY,
             
         );
         const tailwind = document.createElement("script");
         tailwind.src =   "https://cdn.tailwindcss.com?plugins=typography,aspect-ratio,line-clamp,container-queries";
         document.head.appendChild(tailwind);
+        const style =document.head.appendChild(document.createElement("style"))
+        style.innerHTML = ` 
+               @tailwind base;
+                @tailwind components;
+                @tailwind utilities;
+                @tailwind screens;
+                @tailwind forms;
+        `;
         const div = this.appendChild(document.createElement("div"));
         div.id = "screen-container";
     }
@@ -61,8 +69,8 @@ export class AppElement extends HTMLElement {
     disconnectedCallback() {
         console.debug(
             "screen:disconnectedCallback",
-            import.meta.env.GIGYA_DOMAIN,
-            import.meta.env.GIGYA_API_KEY
+            import.meta.env.VITE_GIGYA_DOMAIN,
+            import.meta.env.VITE_GIGYA_API_KEY
         );
     }
 }

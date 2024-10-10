@@ -1,10 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-    readonly GIGYA_API_KEY: string
-    readonly GIGYA_DOMAIN: string
-    readonly GIGYA_APP_KEY: string
-    readonly GIGYA_APP_SECRET: string
+    readonly VITE_GIGYA_API_KEY: string
+    readonly VITE_GIGYA_DOMAIN: string
  }
 
 interface ImportMeta {
